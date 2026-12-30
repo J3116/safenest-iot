@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "SafeNest",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas", "top": -130, "left": -277, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "light",
+      "top": -52,
+      "left": -260,
+      "attrs": { "color": "white", "label": "Light" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -15.65,
+      "left": -200,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "buz", "top": 20, "left": -240, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": 140,
+      "left": -260,
+      "attrs": { "color": "blue", "label": "Fan" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 176.35,
+      "left": -200,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": 215, "left": -240, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -57.3, "left": 196.2, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "card",
+      "top": 121.4,
+      "left": 200,
+      "attrs": { "color": "blue", "label": "RFID card" }
+    },
+    { "type": "wokwi-servo", "id": "servo", "top": 200, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "gas:AOUT", "esp:34", "orange", [ "h110", "v180.7" ] ],
+    [ "gas:GND", "esp:GND.1", "black", [ "h30", "v247.1" ] ],
+    [ "gas:VCC", "esp:5V", "red", [ "h20", "v285.4" ] ],
+    [ "light:A", "r1:1", "green", [] ],
+    [ "r1:2", "esp:33", "green", [ "h101.2", "v106" ] ],
+    [ "light:C", "esp:GND.1", "black", [ "v14", "h135", "v149.6" ] ],
+    [ "buz:2", "esp:25", "purple", [ "v10", "h153", "v-8.4" ] ],
+    [ "buz:1", "esp:GND.1", "black", [ "v20", "h103", "v29.6" ] ],
+    [ "fan:A", "r2:1", "blue", [] ],
+    [ "r2:2", "esp:26", "blue", [ "h101.2", "v-66.8" ] ],
+    [ "fan:C", "esp:GND.1", "black", [ "v14", "h135", "v-42.4" ] ],
+    [ "pir:GND", "esp:GND.1", "black", [ "v10", "h74.4", "v-163.4" ] ],
+    [ "pir:OUT", "esp:27", "gold", [ "v20", "h164.1", "v-202.2" ] ],
+    [ "pir:VCC", "esp:5V", "red", [ "v30", "h83.8", "v-135.4" ] ],
+    [ "dht:VCC", "esp:3V3", "red", [ "v8.1", "h-35", "v-83", "h-195", "v48.8" ] ],
+    [ "dht:SDA", "esp:4", "green", [ "v16.1", "h-84.5", "v73" ] ],
+    [ "dht:GND", "esp:GND.3", "black", [ "v24.1", "h-83.8", "v7.4" ] ],
+    [ "card:1.l", "esp:16", "blue", [] ],
+    [ "card:2.l", "esp:GND.3", "black", [ "h-40", "v-67" ] ],
+    [ "servo:GND", "esp:GND.3", "black", [ "h-40", "v-163.6" ] ],
+    [ "servo:V+", "esp:5V", "red", [ "h-210", "v-57.9" ] ],
+    [ "servo:PWM", "esp:13", "orange", [ "h-220", "v-105.8" ] ]
+  ],
+  "dependencies": {}
+}
